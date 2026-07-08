@@ -11,3 +11,11 @@ if [ "$result" != "$expected" ]; then
   exit 1
 fi
 echo "PASS: say_hello greets a given name correctly"
+
+result=$(say_hello "")
+expected="Hello, !"
+if [ "$result" != "$expected" ]; then
+  echo "FAIL: expected '$expected', got '$result'"
+  exit 1
+fi
+echo "PASS: say_hello handles an empty name without error"
